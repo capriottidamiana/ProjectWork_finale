@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>andatory_Financial_Service_on_Won</fullName>
+    <active>true</active>
+    <errorConditionFormula>ISPICKVAL(StageName, &quot;Closed Won&quot;) &amp;&amp; ISBLANK(Financial_Service__c)</errorConditionFormula>
+    <errorDisplayField>Financial_Service__c</errorDisplayField>
+    <errorMessage>Non è possibile chiudere l&apos;opportunità come Closed Won senza aver prima specificato il Financial Service oggetto della trattativa.</errorMessage>
+</ValidationRule>

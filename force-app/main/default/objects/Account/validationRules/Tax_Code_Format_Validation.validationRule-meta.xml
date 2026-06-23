@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Tax_Code_Format_Validation</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    NOT(ISBLANK(Tax_Code__c)),
+    NOT(REGEX(Tax_Code__c, &quot;^[a-zA-Z0-9]{16}$&quot;))
+)</errorConditionFormula>
+    <errorDisplayField>Tax_Code__c</errorDisplayField>
+    <errorMessage>Il Codice Fiscale deve essere composto esattamente da 16 caratteri alfanumerici, senza spazi o simboli speciali.</errorMessage>
+</ValidationRule>

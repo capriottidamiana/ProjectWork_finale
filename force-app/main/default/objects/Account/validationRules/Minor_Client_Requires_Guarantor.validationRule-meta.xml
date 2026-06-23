@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Minor_Client_Requires_Guarantor</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    IsPersonAccount,
+    NOT(ISBLANK(PersonBirthdate)),
+    (TODAY() - PersonBirthdate) / 365.2425 &lt; 18,
+    ISBLANK(Guarantor__c)
+)</errorConditionFormula>
+    <errorDisplayField>Guarantor__c</errorDisplayField>
+    <errorMessage>I clienti minorenni devono avere un Garante associato per poter procedere.</errorMessage>
+</ValidationRule>
